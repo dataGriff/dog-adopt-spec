@@ -4,7 +4,7 @@ name: web
 title: Web
 domain: Animal Welfare
 owner: dogadopt
-version: 1.0.0
+version: 1.1.0
 summary: >
   The public website. Lets people browse, filter and locate dogs available
   for adoption and find the rescue that holds each one. Reads only from
@@ -15,7 +15,7 @@ runtime:
 artifacts:
   - kind: feature
     path: features/browse-dogs.feature
-    version: 1.0.0
+    version: 1.1.0
     gated: true
     summary: Acceptance criteria for the public browsing experience.
 produces: []

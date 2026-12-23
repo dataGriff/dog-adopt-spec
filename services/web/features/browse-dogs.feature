@@ -33,9 +33,21 @@ Feature: Browsing dogs on the website
   Scenario: Near me orders dogs by distance
     Given the browser grants my location
     When I choose "Near me"
-    Then listDogs is called with my lat and lng
+    Then listDogs is called with my lat and lng, rounded to two decimal places (about 1 km)
     And each card shows its distanceKm rounded to one decimal
     And dogs with no distance are shown last
+
+  Scenario: My location is never in the page address
+    Given I have chosen "Near me"
+    Then the page URL records that near me is on, but not where I am
+    And my position is kept only in the page's memory
+
+  Scenario: Opening a near me link does not ask for my location
+    Given the browser has not been granted my location
+    When I open a link that has near me on
+    Then I am not asked for my location
+    And listDogs is called without lat and lng
+    And I can choose "Near me" to use my own location
 
   Scenario: Paging through results
     Given listDogs reports totalPages 3
