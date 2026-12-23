@@ -2,7 +2,6 @@
   {
     "id": "7cc8709c-50a5-569e-b67b-717d5a4fdfee",
     "name": "Aireworth Dogs in Need",
-    "type": "Full",
     "region": "Yorkshire & The Humber",
     "website": "https://www.aireworthdogsinneed.co.uk",
     "phone": "07551 891117",
@@ -16,7 +15,6 @@
   {
     "id": "62990e39-fb8e-5d2d-a215-dcbfc68c4617",
     "name": "Akita Rescue & Welfare Trust (UK)",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.akitarescue.org.uk",
     "phone": "0345 2 602 206",
@@ -30,7 +28,6 @@
   {
     "id": "6a9f3898-9617-5341-b19a-bd3149cbf711",
     "name": "All Creatures Great & Small",
-    "type": "Full",
     "region": "South Wales",
     "website": "https://www.allcreaturesgreatandsmall.org.uk",
     "phone": "01633866144",
@@ -44,7 +41,6 @@
   {
     "id": "8839275d-dfa9-5d28-ab15-50592887e860",
     "name": "All Dogs Matter",
-    "type": "Full",
     "region": "London",
     "website": "https://www.alldogsmatter.co.uk",
     "phone": "02083413196",
@@ -58,7 +54,6 @@
   {
     "id": "40cf2e89-fe3e-5f27-b600-5a445920dc26",
     "name": "Animal Care - Lancaster Morecambe & District",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.animalcare-lancaster.co.uk",
     "phone": "0152465495",
@@ -72,7 +67,6 @@
   {
     "id": "905e80bc-ec03-506e-bebc-b5645286b3b9",
     "name": "Animal Concern Cumbria",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.animalconcerncumbria.org",
     "phone": "07712330829",
@@ -86,7 +80,6 @@
   {
     "id": "4fa0637a-155f-5e30-af6b-4174bcfcf5e6",
     "name": "Animal Rescue Cumbria",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.animalrescuecumbria.co.uk",
     "phone": "01539824293",
@@ -100,7 +93,6 @@
   {
     "id": "32e2ac48-c694-5992-b7a9-3e786db412ba",
     "name": "Animal Support Angels",
-    "type": "Full",
     "region": "East England",
     "website": "https://www.animalsupportangels.com",
     "phone": "07752400127",
@@ -114,9 +106,8 @@
   {
     "id": "1ccf06e8-e3f0-5aeb-932d-7d4925bdbded",
     "name": "Animal Welfare Furness",
-    "type": "Full",
     "region": "North West England",
-    "website": "https://www.animals-in-need.org",
+    "website": "https://www.animalwelfarefurness.org.uk",
     "phone": "01229 811122",
     "email": "Info@animalwelfarefurness.org.uk",
     "address": "122 Dalton Road, BARROW-IN-FURNESS, Cumbria, LA14 1JH",
@@ -128,7 +119,6 @@
   {
     "id": "4dd342a4-a02f-5dbd-b4f4-cf9b42fa324a",
     "name": "Animals in Need Northamptonshire",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.animalsinneed.uk",
     "phone": "01933278080",
@@ -142,9 +132,8 @@
   {
     "id": "a30643cb-fd9c-5a9c-b3b1-a8240d892dfc",
     "name": "Animals in Need Northants",
-    "type": "Full",
     "region": "East Midlands",
-    "website": "https://www.animalwelfarefurness.org.uk",
+    "website": "https://www.animalsinneed.uk",
     "phone": null,
     "email": null,
     "address": null,
@@ -156,7 +145,6 @@
   {
     "id": "3816acce-4f29-5349-863e-260e931f94ae",
     "name": "Ashbourne & District Animal Welfare Society",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.ashbourneanimalwelfare.org",
     "phone": null,
@@ -170,7 +158,6 @@
   {
     "id": "ff12c202-9f43-5f2a-a467-741d751af812",
     "name": "Ashbourne Animal Welfare",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.ashbourneanimalwelfare.org",
     "phone": "01335300494",
@@ -184,7 +171,6 @@
   {
     "id": "2cea2fc9-b3f5-5567-8f87-7ce1f6e7bf97",
     "name": "Balto's Dog Rescue",
-    "type": "Full",
     "region": "National",
     "website": "https://www.baltosdogrescue.uk",
     "phone": "07930241473",
@@ -198,7 +184,6 @@
   {
     "id": "c68aac79-6845-50b2-a1de-338faa5f7192",
     "name": "Band of Rescuers North Yorkshire",
-    "type": "Full",
     "region": "Yorkshire & The Humber",
     "website": "https://www.bandofrescuers.co.uk",
     "phone": "07967811171",
@@ -212,7 +197,6 @@
   {
     "id": "e4637d2d-e77f-50d2-9239-48de487c114c",
     "name": "Bath Cats and Dogs Home",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.bcdh.org.uk",
     "phone": "01225 787321",
@@ -226,7 +210,6 @@
   {
     "id": "af4bac0a-fe37-5466-ab1e-37015e1dbe21",
     "name": "Battersea",
-    "type": "Full",
     "region": "London",
     "website": "https://www.battersea.org.uk",
     "phone": "02076279000",
@@ -240,7 +223,6 @@
   {
     "id": "252b1304-f2dd-5074-ab41-2d26d8e7beb3",
     "name": "Benvardin Animal Rescue Kennels",
-    "type": "Full",
     "region": "Northern Ireland",
     "website": "https://www.benvardinkennels.com",
     "phone": "07518 370478",
@@ -254,7 +236,6 @@
   {
     "id": "641d1228-ca46-590a-8f4c-debc3355cea1",
     "name": "Berwick Animal Rescue Kennels",
-    "type": "Full",
     "region": "North East England",
     "website": "https://www.b-a-r-k.co.uk",
     "phone": "01289305270",
@@ -268,7 +249,6 @@
   {
     "id": "fa546d54-0e58-54ae-bb90-ca4bd2f082c6",
     "name": "Birmingham Dogs Home",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.birminghamdogshome.org.uk",
     "phone": "0121 643 5211",
@@ -282,7 +262,6 @@
   {
     "id": "36e472e2-8637-52c7-a116-ae71371bd638",
     "name": "Bleakholt Animal Sanctuary",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.bleakholt.org",
     "phone": "01706822577",
@@ -296,7 +275,6 @@
   {
     "id": "02063ad2-fc30-5cfa-bd9b-76b8eef6f861",
     "name": "Blue Cross",
-    "type": "Full",
     "region": "National",
     "website": "https://www.bluecross.org.uk",
     "phone": "03007909903",
@@ -310,7 +288,6 @@
   {
     "id": "95686b57-3360-5e31-a22d-6eaf3dfcd1f6",
     "name": "Border Collie Trust GB",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.bordercollietrustgb.org.uk",
     "phone": "01889577058",
@@ -324,7 +301,6 @@
   {
     "id": "721f0432-677a-5a69-ab3e-df0d6132b6d2",
     "name": "Borders Pet Rescue",
-    "type": "Full",
     "region": "Scottish Borders",
     "website": "https://www.borderspetrescue.org",
     "phone": "01896 849090",
@@ -338,7 +314,6 @@
   {
     "id": "17c2395c-bd36-52fd-93ae-d06ae0519897",
     "name": "Boxer Welfare Scotland",
-    "type": "Full",
     "region": "Aberdeen & Grampian",
     "website": "https://www.boxerwelfarescotland.org.uk",
     "phone": null,
@@ -352,7 +327,6 @@
   {
     "id": "c9822037-939f-5989-9f64-de976df18186",
     "name": "Bristol Animal Rescue Centre",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.bristolarc.org.uk",
     "phone": "0117 977 6043",
@@ -366,7 +340,6 @@
   {
     "id": "86e65632-6a9d-5c49-85be-b512380ca61f",
     "name": "Bristol Dog Action Welfare Group",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.dawg.org.uk",
     "phone": "01179695332",
@@ -380,7 +353,6 @@
   {
     "id": "9f6f8dd2-c6de-5911-8952-af706e97e251",
     "name": "Bulldog Rescue & Re-homing Trust",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.bulldogrescue.co.uk",
     "phone": "08712002450",
@@ -394,11 +366,10 @@
   {
     "id": "e430965e-07ae-57e7-a9f6-f080d1728782",
     "name": "Cardiff Dogs Home",
-    "type": "Full",
     "region": "South Wales",
     "website": "https://www.cardiffdogshome.co.uk",
     "phone": "029 2071 1243",
-    "email": null,
+    "email": "cardiffdogshome@cardiff.gov.uk",
     "address": "Cardiff Dogs Home, Westpoint Industrial Estate, Penarth Road, Cardiff",
     "postcode": "CF11 8JQ",
     "charityNumber": null,
@@ -408,7 +379,6 @@
   {
     "id": "c549f552-fd18-5c84-8ecc-6e05aa116884",
     "name": "Carla Lane Animals In Need",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.carlalaneanimalsinneed.co.uk",
     "phone": "01515490959",
@@ -422,7 +392,6 @@
   {
     "id": "f87b883b-fe43-5f3b-970c-9b26bb683def",
     "name": "Causeway Coast Dog Rescue",
-    "type": "Full",
     "region": "Northern Ireland",
     "website": "https://www.causewaycoastdogrescue.org",
     "phone": "07595 602702",
@@ -436,7 +405,6 @@
   {
     "id": "912b25df-f90f-511a-976f-ae2a0117f968",
     "name": "Cheltenham Animal Shelter",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.gawa.org.uk",
     "phone": "01242548776",
@@ -450,7 +418,6 @@
   {
     "id": "38aed626-4381-5af2-8344-4249aea6678f",
     "name": "Chilterns Dog Rescue Society",
-    "type": "Full",
     "region": "East England",
     "website": "https://www.chilternsdogrescue.org.uk",
     "phone": "01296623885",
@@ -464,7 +431,6 @@
   {
     "id": "dd216cb1-04b6-541b-b294-4f923648c876",
     "name": "Clare Animal Welfare CLG",
-    "type": "Provisional",
     "region": "Ireland",
     "website": "https://www.clareanimalwelfare.ie",
     "phone": null,
@@ -478,7 +444,6 @@
   {
     "id": "73196cba-5b54-532d-98e2-6c487fcf2518",
     "name": "Dog Aid Society Scotland",
-    "type": "Full",
     "region": "Scotland",
     "website": "https://www.dogaidsociety.com",
     "phone": "0300 365 2500",
@@ -492,7 +457,6 @@
   {
     "id": "a95eef6f-c1c8-5e5a-b76b-d9c53dbb98f8",
     "name": "Dogs Trust",
-    "type": "Full",
     "region": "National",
     "website": "https://www.dogstrust.org.uk",
     "phone": "02078370006",
@@ -506,7 +470,6 @@
   {
     "id": "300a422a-911d-555f-a7cc-1a65319b4885",
     "name": "Dogs Trust Ireland",
-    "type": "Full",
     "region": "Ireland",
     "website": "https://www.dogstrust.ie",
     "phone": null,
@@ -520,7 +483,6 @@
   {
     "id": "351fde48-5958-55fc-ba2d-4ef0e5ff12ea",
     "name": "Dumfries & Galloway Canine Rescue Centre",
-    "type": "Full",
     "region": "Dumfries & Galloway",
     "website": "https://www.caninerescue.co.uk",
     "phone": null,
@@ -534,7 +496,6 @@
   {
     "id": "b5e0484b-aa5c-5d07-9cac-315cc8b05668",
     "name": "Durham Dogs and Cats Home",
-    "type": "Full",
     "region": "North East England",
     "website": "https://www.durhamdogsandcats.org.uk",
     "phone": null,
@@ -548,7 +509,6 @@
   {
     "id": "1fcc462a-c4eb-538b-b636-ba09f493f50f",
     "name": "Eden Animal Rescue",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.edenanimalrescue.org.uk",
     "phone": "01931716114",
@@ -562,7 +522,6 @@
   {
     "id": "c03656b7-2d0f-5393-b304-7092a4a456f7",
     "name": "Edinburgh Dog & Cat Home",
-    "type": "Full",
     "region": "Edinburgh & the Lothians",
     "website": "https://www.edch.org.uk",
     "phone": null,
@@ -576,7 +535,6 @@
   {
     "id": "44a681d4-bec4-523d-a92d-501aaabce5d4",
     "name": "Fen Bank Greyhound Sanctuary",
-    "type": "Full",
     "region": "East England",
     "website": "https://www.fenbankgreyhounds.co.uk",
     "phone": "07855690246",
@@ -590,7 +548,6 @@
   {
     "id": "c15f9f84-256c-557c-82e9-bcf754db462a",
     "name": "Ferne Animal Sanctuary",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.ferneanimalsanctuary.org",
     "phone": "0146065214",
@@ -604,7 +561,6 @@
   {
     "id": "82e5f124-642e-58d2-a321-e0f81c41d94f",
     "name": "Foal Farm Animal Rescue",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.foalfarm.org.uk",
     "phone": null,
@@ -618,7 +574,6 @@
   {
     "id": "c92cc71f-bc9c-52a7-bbdd-3862125cc75d",
     "name": "Forest Dog Rescue",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.forest-dog-rescue.org.uk",
     "phone": "01299269181",
@@ -632,7 +587,6 @@
   {
     "id": "ff0a8ae5-cd75-5199-a72e-95c71b14fb17",
     "name": "Forever Hounds Trust",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.foreverhoundstrust.org",
     "phone": "03000125125",
@@ -646,7 +600,6 @@
   {
     "id": "351193fd-0d32-509b-8844-c40f4414c509",
     "name": "Freshfields Animal Rescue",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.freshfields.org.uk",
     "phone": "01519311604",
@@ -660,7 +613,6 @@
   {
     "id": "75209cc3-5825-5f51-869a-d8da5905265f",
     "name": "Friends of Akitas Trust UK",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.friendsofakitas.co.uk",
     "phone": null,
@@ -674,7 +626,6 @@
   {
     "id": "c516ae63-006b-57ee-ac58-201046ede069",
     "name": "Gables Dogs & Cats Home",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.gables.org.uk",
     "phone": null,
@@ -688,7 +639,6 @@
   {
     "id": "d11bcf9c-f5ac-53b3-8380-cc2f5e4a411a",
     "name": "Garbos German Shepherd Dog Rescue",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.garbosgsdrescue.co.uk",
     "phone": null,
@@ -702,7 +652,6 @@
   {
     "id": "54f07ba6-c29c-54e0-8262-02ed4b54f3b0",
     "name": "German Shepherd Rescue Elite",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.gsrelite.co.uk",
     "phone": "08456006628",
@@ -716,7 +665,6 @@
   {
     "id": "a2784d54-86f5-576d-b73b-cd2f2cbfc757",
     "name": "German Shepherd Rescue South",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.german-shepherd-rescue-hampshire.org.uk",
     "phone": "02392221485",
@@ -730,7 +678,6 @@
   {
     "id": "b3d73e3c-c547-5d80-8c37-b4ac8c9c9cf5",
     "name": "German Shorthaired Pointer Rescue UK",
-    "type": "Full",
     "region": "South Wales",
     "website": "https://www.gsprescue-uk.org.uk",
     "phone": "01873831879",
@@ -744,7 +691,6 @@
   {
     "id": "c3243a12-2d72-5d4b-83a4-aebb329ba033",
     "name": "Greenacres Rescue",
-    "type": "Full",
     "region": "South Wales",
     "website": "https://www.greenacresrescue.org.uk",
     "phone": "01437781745",
@@ -758,7 +704,6 @@
   {
     "id": "48d8a3f5-5201-50de-99ab-bb1e7cc2cb8d",
     "name": "Greyhound Gap",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.greyhoundgap.org.uk",
     "phone": "07917422489",
@@ -772,7 +717,6 @@
   {
     "id": "1bacda04-0ece-5017-b4f0-d2b42b8d8b99",
     "name": "Greyhound Rescue Wales",
-    "type": "Full",
     "region": "Mid Wales",
     "website": "https://www.greyhoundrescuewales.co.uk",
     "phone": "0300 0123 999",
@@ -786,7 +730,6 @@
   {
     "id": "79241b91-e3a2-5389-9903-1562041a57bb",
     "name": "Greyhound Trust - National Greyhound Centre",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.greyhoundtrust.org.uk",
     "phone": null,
@@ -800,7 +743,6 @@
   {
     "id": "59fc7f03-0bf0-59dc-b9b9-bf954f1db7d3",
     "name": "Greyhound Welfare South Wales",
-    "type": "Full",
     "region": "South Wales",
     "website": "https://www.facebook.com/GreyhoundWelfareSouthWales",
     "phone": "01633892846",
@@ -814,7 +756,6 @@
   {
     "id": "f481dd97-b222-57de-9d99-32c518703c92",
     "name": "Grovehill Animal Trust",
-    "type": "Full",
     "region": "Northern Ireland",
     "website": "https://www.grovehillanimaltrust.org",
     "phone": null,
@@ -828,7 +769,6 @@
   {
     "id": "535b7735-a364-53d8-80d3-938e54f549fa",
     "name": "Guernsey SPCA",
-    "type": "Full",
     "region": "Channel Islands",
     "website": "https://www.gspca.org.gg",
     "phone": null,
@@ -842,7 +782,6 @@
   {
     "id": "79d0eb2b-ae10-58d5-8238-97884ec3b42e",
     "name": "Happy Landings Animal Shelter",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.happy-landings.org.uk",
     "phone": null,
@@ -856,7 +795,6 @@
   {
     "id": "a0cb81a9-0998-5998-852f-f33eed9613c1",
     "name": "Happy Staffie Rescue",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.happystaffie.co.uk",
     "phone": "03432896163",
@@ -870,7 +808,6 @@
   {
     "id": "245762c8-6380-59df-8c70-6de4441fd5b0",
     "name": "Holly Hedge Animal Sanctuary",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.hollyhedge.org.uk",
     "phone": "01275474719",
@@ -884,7 +821,6 @@
   {
     "id": "3da78a98-09e5-5879-ad27-bd91b40f670a",
     "name": "Hope Rescue",
-    "type": "Full",
     "region": "South Wales",
     "website": "https://www.hoperescue.org.uk",
     "phone": "01443 226 659",
@@ -898,7 +834,6 @@
   {
     "id": "4f73d6b6-8513-5c8e-a79f-045d5176d25b",
     "name": "Jerry Green Dog Rescue",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.jerrygreendogs.org.uk",
     "phone": "01652657820",
@@ -912,7 +847,6 @@
   {
     "id": "7eaa31ef-88b2-55c1-ad4b-1430cd2e22d7",
     "name": "Jersey SPCA Animals' Shelter",
-    "type": "Full",
     "region": "Channel Islands",
     "website": "https://www.jspca.org.je",
     "phone": null,
@@ -926,7 +860,6 @@
   {
     "id": "5b7427c7-efa9-5ddb-bf30-a8d33334b23d",
     "name": "Just Springers Rescue",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.justspringersrescue.co.uk",
     "phone": "07849 532111",
@@ -940,7 +873,6 @@
   {
     "id": "3ac25237-4b53-5e42-a8fe-e2eb0210e11e",
     "name": "K9 Focus",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.k9focus.co.uk",
     "phone": null,
@@ -954,7 +886,6 @@
   {
     "id": "8f3cc03d-a1e3-5192-be9a-0cd8b8d18597",
     "name": "Keith's Rescue Dogs",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.keithsrescuedogs.co.uk",
     "phone": "01754763543",
@@ -968,7 +899,6 @@
   {
     "id": "1dff3016-ae4a-52d1-99c0-c764d3004879",
     "name": "Labrador Lifeline Trust",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.labrador-lifeline.com",
     "phone": "01256884027",
@@ -982,7 +912,6 @@
   {
     "id": "46028d0d-e497-5127-91a7-b97133f022cd",
     "name": "Labrador Rescue Trust",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.labrador-rescue.com",
     "phone": "07791519084",
@@ -996,7 +925,6 @@
   {
     "id": "b5d438b4-474e-55dc-b703-b23fb503ea04",
     "name": "Last Chance Animal Rescue",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.lastchanceanimalrescue.co.uk",
     "phone": "01732 865 530",
@@ -1010,7 +938,6 @@
   {
     "id": "5700baf6-f74a-5730-890f-ee2cd28d3ae3",
     "name": "Leicester Animal Aid",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.leicesteranimalaid.org.uk",
     "phone": null,
@@ -1024,7 +951,6 @@
   {
     "id": "14975c1d-ccc1-502d-b19e-98b6a453b963",
     "name": "Lord Whisky Sanctuary Fund",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.lordwhisky.co.uk",
     "phone": "01303862622",
@@ -1038,7 +964,6 @@
   {
     "id": "aef5a194-6063-5d9d-a212-29e96c0507ef",
     "name": "MADRA",
-    "type": "Full",
     "region": "Ireland",
     "website": "https://www.madra.ie",
     "phone": null,
@@ -1052,7 +977,6 @@
   {
     "id": "09fc2776-3657-5a34-970d-6bf7d6cc9acc",
     "name": "Manchester & District Home For Lost Dogs",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.dogshome.net",
     "phone": null,
@@ -1066,7 +990,6 @@
   {
     "id": "f5d0139b-059b-5b88-b74e-d884ebd1b4de",
     "name": "Manx SPCA",
-    "type": "Full",
     "region": "Isle of Man",
     "website": "https://www.manxspca.com",
     "phone": null,
@@ -1080,7 +1003,6 @@
   {
     "id": "bf30d105-64b6-55df-8e49-688b49bdac4a",
     "name": "Margaret Green Animal Rescue",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.margaretgreenanimalrescue.org.uk",
     "phone": "01929480474",
@@ -1094,7 +1016,6 @@
   {
     "id": "a87abfaf-b020-55eb-bf2a-20ad49c135bb",
     "name": "Maxi's Mates",
-    "type": "Full",
     "region": "Yorkshire & The Humber",
     "website": "https://www.maxismates.org.uk",
     "phone": "07507104636",
@@ -1108,7 +1029,6 @@
   {
     "id": "0a83cc0f-ddb1-579e-8e2b-c372dffc748e",
     "name": "Mayflower Sanctuary",
-    "type": "Full",
     "region": "Yorkshire & The Humber",
     "website": "https://www.mayflowersanctuary.co.uk",
     "phone": "01302711330",
@@ -1122,7 +1042,6 @@
   {
     "id": "83cbd7dc-611e-5da7-b37c-12a548fe5a13",
     "name": "Mayo SPCA",
-    "type": "Provisional",
     "region": "Ireland",
     "website": "https://www.mayospca.ie",
     "phone": null,
@@ -1136,7 +1055,6 @@
   {
     "id": "20e77cc0-b053-5977-8cdd-6e1bc7ea4b89",
     "name": "Mid Antrim Animal Sanctuary",
-    "type": "Full",
     "region": "Northern Ireland",
     "website": "https://www.midantrim.org",
     "phone": null,
@@ -1150,7 +1068,6 @@
   {
     "id": "737f13be-1d14-5292-a8ba-2560806de1ed",
     "name": "Mrs Murrays Home for Stray Dogs and Cats",
-    "type": "Full",
     "region": "Aberdeen & Grampian",
     "website": "https://www.mrsmurrays.co.uk",
     "phone": null,
@@ -1164,7 +1081,6 @@
   {
     "id": "21f90953-ebb3-543c-8e06-dd6577e35e71",
     "name": "National Animal Welfare Trust",
-    "type": "Full",
     "region": "National",
     "website": "https://www.nawt.org.uk",
     "phone": "02089500177",
@@ -1178,7 +1094,6 @@
   {
     "id": "afb1803f-3aa1-5a84-bf65-e5bf9b8cce30",
     "name": "Newcastle Dog & Cat Shelter",
-    "type": "Full",
     "region": "North East England",
     "website": "https://www.dogscatshelter.co.uk",
     "phone": null,
@@ -1192,7 +1107,6 @@
   {
     "id": "c188f6db-f43f-5d20-a9fb-360e42537de2",
     "name": "Norfolk Greyhound Welfare",
-    "type": "Full",
     "region": "East England",
     "website": "https://www.norfolkgreyhoundwelfare.co.uk",
     "phone": null,
@@ -1206,7 +1120,6 @@
   {
     "id": "7ee47a4b-aee7-5370-8752-2fd51e2ebbf6",
     "name": "North Clwyd Animal Rescue",
-    "type": "Full",
     "region": "North Wales",
     "website": "https://www.ncar.co.uk",
     "phone": "01745560546",
@@ -1220,7 +1133,6 @@
   {
     "id": "4bc913f4-ac7e-5687-acde-c37a13d907a9",
     "name": "Oak Tree Animals' Charity",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.oaktreeanimals.org.uk",
     "phone": "01228560082",
@@ -1234,7 +1146,6 @@
   {
     "id": "bf2f9497-247a-521c-b266-358c470580e3",
     "name": "Oldies Club",
-    "type": "Full",
     "region": "National",
     "website": "https://www.oldies.org.uk",
     "phone": "08445868656",
@@ -1248,7 +1159,6 @@
   {
     "id": "001fb265-f218-51fc-b5a0-24515e368211",
     "name": "Pawprints Dog Rescue",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.pawprintsdogrescue.org",
     "phone": "07415030165",
@@ -1262,7 +1172,6 @@
   {
     "id": "d98d0bdd-1eb1-5338-873d-b64d72d30a8a",
     "name": "PAWS Animal Rescue",
-    "type": "Full",
     "region": "Ireland",
     "website": "https://www.paws.ie",
     "phone": "07565887332",
@@ -1276,7 +1185,6 @@
   {
     "id": "4c79ccd9-0c3e-5090-999e-fbeb97efb52b",
     "name": "People for Animal Care Trust (PACT)",
-    "type": "Full",
     "region": "East England",
     "website": "https://www.pactsanctuary.org",
     "phone": "01362820775",
@@ -1290,7 +1198,6 @@
   {
     "id": "01b6bf16-a16b-5f4d-aebd-9773177188d5",
     "name": "Phoenix French Bulldog Rescue",
-    "type": "Full",
     "region": "East England",
     "website": "https://www.phoenixfrenchbulldogrescue.org",
     "phone": "03007727716",
@@ -1304,7 +1211,6 @@
   {
     "id": "8a9d6058-896f-53c4-a223-b08f65918e95",
     "name": "Preston & District RSPCA",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.rspca-preston.org.uk",
     "phone": null,
@@ -1318,7 +1224,6 @@
   {
     "id": "d79587e4-d676-559b-a567-cf461516012a",
     "name": "Pro Dogs Direct",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.prodogsdirect.org.uk",
     "phone": "07766021465",
@@ -1332,7 +1237,6 @@
   {
     "id": "8f11ae93-022c-5687-9fc4-00499f1bb7f0",
     "name": "Rain Rescue",
-    "type": "Full",
     "region": "Yorkshire & The Humber",
     "website": "https://www.rainrescue.co.uk",
     "phone": "01709247777",
@@ -1346,7 +1250,6 @@
   {
     "id": "66d636a1-6e17-52a3-9574-f9868007148a",
     "name": "Rainbow Rescue",
-    "type": "Full",
     "region": "Northern Ireland",
     "website": "https://www.rainbowrehoming.com",
     "phone": null,
@@ -1360,7 +1263,6 @@
   {
     "id": "1339ace4-5432-51d1-8010-a00e45474014",
     "name": "Raystede Centre for Animal Welfare",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.raystede.org",
     "phone": "01825840252",
@@ -1374,7 +1276,6 @@
   {
     "id": "68f60745-362e-55a1-bd2f-99d66bf4f7c0",
     "name": "Rescue Me Animal Sanctuary",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.rescueme.org.uk",
     "phone": "07952017696",
@@ -1388,7 +1289,6 @@
   {
     "id": "ee1c123e-caa4-5f00-8343-4b332f6419ac",
     "name": "Rosie's Trust",
-    "type": "Full",
     "region": "Northern Ireland",
     "website": "https://www.rosiestrust.org",
     "phone": null,
@@ -1402,7 +1302,6 @@
   {
     "id": "4340ea17-b12a-5fbd-8338-3d814b6791e2",
     "name": "Rottweiler Welfare Association",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.rottweilerwelfare.co.uk",
     "phone": "07946083070",
@@ -1416,7 +1315,6 @@
   {
     "id": "4ac63f63-b0eb-5ed4-9e9f-72af4a74dbdb",
     "name": "RSPCA",
-    "type": "Full",
     "region": "National",
     "website": "https://www.rspca.org.uk",
     "phone": "01227719113",
@@ -1430,7 +1328,6 @@
   {
     "id": "e81d5651-b3bb-5fe3-b49b-9f1c09ff2e31",
     "name": "RSPCA Brighton & The Heart of Sussex",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.rspca-brighton.org.uk",
     "phone": "01273554218",
@@ -1444,7 +1341,6 @@
   {
     "id": "718d141f-8a6f-5bac-8af6-1a657b0045fd",
     "name": "RSPCA Canterbury and District Branch",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.rspca.org.uk/local/canterbury-and-district-branch",
     "phone": "01227719113",
@@ -1458,7 +1354,6 @@
   {
     "id": "6a6aeb83-0628-5212-952c-9b17e9d553f2",
     "name": "RSPCA Chesterfield and North Derbyshire Branch",
-    "type": "Full",
     "region": "South East",
     "website": "https://www.chesterfield-rspca.org.uk",
     "phone": "01246273358",
@@ -1472,7 +1367,6 @@
   {
     "id": "6ab9b90b-ae9e-53e9-a5c1-1357b314b339",
     "name": "RSPCA Cornwall",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.rspcacornwall.org.uk",
     "phone": "01637881455",
@@ -1486,7 +1380,6 @@
   {
     "id": "f2c5ee20-9129-5075-ade5-ddd9852570eb",
     "name": "RSPCA Coventry and District Branch",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.rspca-coventryanddistrict.org.uk",
     "phone": "02476336616",
@@ -1500,7 +1393,6 @@
   {
     "id": "ae8a9f1e-7319-577c-b893-4471766ac15d",
     "name": "RSPCA Kent Isle of Thanet Branch",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.rspcathanet.org.uk",
     "phone": "01843826179",
@@ -1514,7 +1406,6 @@
   {
     "id": "1374b790-e355-5a24-81a6-5de37ad105e3",
     "name": "RSPCA Lancashire East Branch",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.rspca-lancseast.org.uk",
     "phone": "01254231118",
@@ -1528,7 +1419,6 @@
   {
     "id": "2ff64684-c41d-580d-a6fb-86013caa4dc2",
     "name": "RSPCA Leeds, Wakefield & District Branch",
-    "type": "Full",
     "region": "Yorkshire & The Humber",
     "website": "https://www.rspcaleedsandwakefield.org.uk",
     "phone": "01132536952",
@@ -1542,7 +1432,6 @@
   {
     "id": "61b02650-5784-5c3c-aacc-468abb052831",
     "name": "RSPCA Leicester/Woodside Animal Centre",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.rspcaleicester.org.uk",
     "phone": null,
@@ -1556,7 +1445,6 @@
   {
     "id": "ff78f51e-a255-541d-b9c8-6acd49363cbd",
     "name": "RSPCA Little Valley",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.rspca-littlevalley.org.uk",
     "phone": null,
@@ -1570,7 +1458,6 @@
   {
     "id": "846603b1-5018-5c2f-95bc-2a1b9e8cc6c6",
     "name": "RSPCA Llys Nini Branch",
-    "type": "Full",
     "region": "South West Wales",
     "website": "https://www.rspca-llysnini.org.uk",
     "phone": "01792899460",
@@ -1584,7 +1471,6 @@
   {
     "id": "464b1fb9-ad6a-5c81-9adb-9ffbdf905460",
     "name": "RSPCA Norwich",
-    "type": "Full",
     "region": "East England",
     "website": "https://www.rspcanorwich.org.uk",
     "phone": "0303 040 1565",
@@ -1598,7 +1484,6 @@
   {
     "id": "8705781c-5631-5ae3-9928-f995bba1c945",
     "name": "RSPCA Radcliffe Animal Shelter Trust",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.rspca-radcliffe.org.uk",
     "phone": "01158550222",
@@ -1612,7 +1497,6 @@
   {
     "id": "2aaa3010-bc50-5247-9613-7035d4552a8d",
     "name": "RSPCA Sheffield Branch",
-    "type": "Full",
     "region": "Yorkshire & The Humber",
     "website": "https://www.rspcasheffield.org",
     "phone": "01142898050",
@@ -1626,7 +1510,6 @@
   {
     "id": "c92df517-13ae-571f-a919-c91c95fc3fbd",
     "name": "RSPCA Southport, Ormskirk & District Branch",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.rspcasouthport.org",
     "phone": "01704567624",
@@ -1640,7 +1523,6 @@
   {
     "id": "1a59cebc-0bba-5f36-8cef-b1477747d094",
     "name": "RSPCA Sussex East and Hastings Branch",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.bluebellridge.org",
     "phone": "01424752121",
@@ -1654,7 +1536,6 @@
   {
     "id": "eda69407-18ab-5374-af10-50ea4571720f",
     "name": "RSPCA Warrington, Halton and St Helens Branch",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.rspca-whs.org.uk",
     "phone": "01925650586",
@@ -1668,7 +1549,6 @@
   {
     "id": "9f267585-697f-51f7-9a6b-3e65e677c14d",
     "name": "RSPCA Westmorland Branch",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.rspca-westmorland.org.uk",
     "phone": "01539736036",
@@ -1682,7 +1562,6 @@
   {
     "id": "da4837ab-83ef-5602-9826-dece2cc731f7",
     "name": "Saints Sled Dog Rescue",
-    "type": "Full",
     "region": "National",
     "website": "https://www.saintssleddogrescue.co.uk",
     "phone": "07983548370",
@@ -1696,7 +1575,6 @@
   {
     "id": "a00d0a87-8cbb-5d39-a305-e3c755479f28",
     "name": "Saving Saints Rescue UK",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.savingsaintsrescue.co.uk",
     "phone": null,
@@ -1710,7 +1588,6 @@
   {
     "id": "f53e7409-e123-5eab-9a1c-63a929767dcd",
     "name": "Scottish SPCA",
-    "type": "Full",
     "region": "Scotland",
     "website": "https://www.scottishspca.org",
     "phone": null,
@@ -1724,7 +1601,6 @@
   {
     "id": "1df60637-9e22-5d2d-b3b9-d8c635084276",
     "name": "Scottish Staffordshire Bull Terrier Rescue",
-    "type": "Full",
     "region": "Aberdeen & Grampian",
     "website": "https://www.staffierescuescotland.co.uk",
     "phone": null,
@@ -1738,7 +1614,6 @@
   {
     "id": "0233f1e5-ef7a-56bc-81e9-2c36621c7297",
     "name": "Second Chance Akita Rescue",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.secondchanceakitarescue.co.uk",
     "phone": "0330165 4660",
@@ -1752,7 +1627,6 @@
   {
     "id": "90ce4be8-7a57-5eda-8665-343059b2ed33",
     "name": "Senior Staffy Club",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.seniorstaffyclub.co.uk",
     "phone": "07825750551",
@@ -1766,7 +1640,6 @@
   {
     "id": "7441b98d-b33f-52bb-b656-f2e323ab0453",
     "name": "Society for Abandoned Animals",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.saarescue.co.uk",
     "phone": "01619735318",
@@ -1780,7 +1653,6 @@
   {
     "id": "2d105203-8f43-5f9d-ab4a-edb479f67486",
     "name": "Southern Golden Retriever Rescue",
-    "type": "Full",
     "region": "South England",
     "website": "https://www.sgrr.org.uk",
     "phone": "07480100344",
@@ -1794,7 +1666,6 @@
   {
     "id": "cf1fb559-25f9-560a-9f68-328c14504f74",
     "name": "Spaniel Aid CIO",
-    "type": "Full",
     "region": "National",
     "website": "https://www.spanielaid.co.uk",
     "phone": "07825700490",
@@ -1808,7 +1679,6 @@
   {
     "id": "392f1e4e-545f-51bc-be3d-128998cd6f13",
     "name": "Spirit of the Dog Rescue",
-    "type": "Full",
     "region": "East England",
     "website": "https://www.spiritofthedog.org.uk",
     "phone": "07907122591",
@@ -1822,7 +1692,6 @@
   {
     "id": "6a165894-0560-5bfd-8593-5de90e81f6bf",
     "name": "Sprocker Assist and Rescue",
-    "type": "Full",
     "region": "National",
     "website": "https://www.sprockerassist.org",
     "phone": null,
@@ -1836,7 +1705,6 @@
   {
     "id": "8a65cf41-d5a7-593c-bbe1-e40763c26540",
     "name": "St Francis Dogs Home",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.stfrancisnewquay.org.uk",
     "phone": "07500958520",
@@ -1850,7 +1718,6 @@
   {
     "id": "f281d145-3c40-5787-8cfe-5ffe967e5599",
     "name": "Staffie and Stray Rescue",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.staffieandstrayrescue.co.uk",
     "phone": "07963566084",
@@ -1864,7 +1731,6 @@
   {
     "id": "f0bbc256-b6bd-559e-b4f4-88f420a6aeca",
     "name": "Stokenchurch Dog Rescue",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.stokenchurchdogrescue.org.uk",
     "phone": "01494482695",
@@ -1878,7 +1744,6 @@
   {
     "id": "988b8456-3607-58e0-9093-1f5c51630f53",
     "name": "Tails Animal Welfare",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.tailsanimalwelfare.com",
     "phone": "07575870887",
@@ -1892,7 +1757,6 @@
   {
     "id": "350eca5f-f2d1-59b3-9b1e-cb77bbd606f3",
     "name": "Team Poundie",
-    "type": "Full",
     "region": "North East England",
     "website": "https://www.teampoundie.com",
     "phone": "07805297340",
@@ -1906,7 +1770,6 @@
   {
     "id": "2f5384e9-ae08-5dd0-8964-10cd973d4090",
     "name": "Teckels Animal Sanctuaries",
-    "type": "Full",
     "region": "South West England",
     "website": "https://www.teckelsanimalsanctuaries.co.uk",
     "phone": "01452740300",
@@ -1920,7 +1783,6 @@
   {
     "id": "912c908a-596c-5611-b46a-5e3a5251bc4f",
     "name": "The Animal House Rescue",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.theanimalhouserescue.co.uk",
     "phone": null,
@@ -1934,7 +1796,6 @@
   {
     "id": "fc8c2939-5b47-5a42-ab91-dd3989696822",
     "name": "The Cat Welfare Group",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.thecatwelfaregroup.org",
     "phone": "07990064422",
@@ -1948,7 +1809,6 @@
   {
     "id": "c739008e-8d79-5c3e-8306-06c272ada94d",
     "name": "The Friends of Assisi Animal Sanctuary",
-    "type": "Full",
     "region": "Northern Ireland",
     "website": "https://www.assisi-ni.org",
     "phone": null,
@@ -1962,7 +1822,6 @@
   {
     "id": "76c90e6c-c375-5dbd-a713-2adb8668419f",
     "name": "The Greyhound Trust",
-    "type": "Full",
     "region": "National",
     "website": "https://www.greyhoundtrust.org.uk",
     "phone": "02083353016",
@@ -1976,7 +1835,6 @@
   {
     "id": "e0bee9bc-4bb5-5ab9-86d9-6f7217b32374",
     "name": "The Kennel Club",
-    "type": "Full",
     "region": "London",
     "website": "https://www.thekennelclub.org.uk",
     "phone": "02075181061",
@@ -1990,7 +1848,6 @@
   {
     "id": "22481fa4-59a1-52b4-8fea-dae5ef4a12b6",
     "name": "The Mayhew Animal Home",
-    "type": "Full",
     "region": "London",
     "website": "https://www.themayhew.org",
     "phone": "0208 962 8000",
@@ -2004,7 +1861,6 @@
   {
     "id": "5be7b7ee-b375-548b-972a-496dc4818aba",
     "name": "The Mutts Nutts Rescue",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.themuttsnuttsrescue.org",
     "phone": "01780654072",
@@ -2018,7 +1874,6 @@
   {
     "id": "50802de9-56a8-53e9-b883-8cc26a48ea82",
     "name": "Thornberry Animal Sanctuary",
-    "type": "Full",
     "region": "Yorkshire & The Humber",
     "website": "https://www.thornberryanimalsanctuary.org",
     "phone": "01909564399",
@@ -2032,7 +1887,6 @@
   {
     "id": "75963907-3410-5e22-a2b2-e502d057e0d8",
     "name": "Three Counties Dog Rescue",
-    "type": "Full",
     "region": "East Midlands",
     "website": "https://www.threecountiesdogrescue.org",
     "phone": "01778424953",
@@ -2046,7 +1900,6 @@
   {
     "id": "636a2a1b-0493-5052-94f8-3a329ac16021",
     "name": "UK Spaniel Rescue",
-    "type": "Full",
     "region": "National",
     "website": "https://www.ukspanielrescue.co.uk",
     "phone": "07935652999",
@@ -2060,7 +1913,6 @@
   {
     "id": "78159d45-6af1-536e-a288-ac0b8ce67f8d",
     "name": "USPCA",
-    "type": "Full",
     "region": "Northern Ireland",
     "website": "https://www.uspca.co.uk",
     "phone": null,
@@ -2074,7 +1926,6 @@
   {
     "id": "6d1d1419-1154-5402-be52-5b36d80fcd96",
     "name": "Wadars Animal Rescue",
-    "type": "Full",
     "region": "South East England",
     "website": "https://www.wadars.co.uk",
     "phone": null,
@@ -2088,7 +1939,6 @@
   {
     "id": "3f841dc1-403c-55b5-9766-9c458e55926e",
     "name": "Warrington Animal Welfare",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.warringtonanimalwelfare.org.uk",
     "phone": "01925748638",
@@ -2102,7 +1952,6 @@
   {
     "id": "3d19bc61-c78c-5c15-8be7-8180b525b464",
     "name": "West Yorkshire Dog Rescue",
-    "type": "Full",
     "region": "Yorkshire & The Humber",
     "website": "https://www.westyorkshiredogrescue.co.uk",
     "phone": "07711617148",
@@ -2116,7 +1965,6 @@
   {
     "id": "629a0702-5d98-51b5-b0db-5c24b5cace7c",
     "name": "Wirral Animal Welfare Association",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.wirralanimalwelfare.com",
     "phone": "01516080894",
@@ -2130,7 +1978,6 @@
   {
     "id": "2617bc16-6bc1-5de0-a894-29c7f4453a5a",
     "name": "Woodgreen Pets Charity",
-    "type": "Full",
     "region": "East England",
     "website": "https://www.woodgreen.org.uk",
     "phone": "03003039333",
@@ -2144,7 +1991,6 @@
   {
     "id": "403a655a-57a7-5f5b-97fd-464bbe667509",
     "name": "Woodlands Animal Sanctuary",
-    "type": "Full",
     "region": "North West England",
     "website": "https://www.woodlandsanimalsanctuary.org.uk",
     "phone": "01704823293",
@@ -2158,7 +2004,6 @@
   {
     "id": "d91b38af-b0f8-5f4d-bfdf-b9c781dfba7e",
     "name": "Worcestershire Animal Rescue Shelter",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.wars.org.uk",
     "phone": "01905831651",
@@ -2172,7 +2017,6 @@
   {
     "id": "fa5d20c7-aa05-5e13-b295-67a7c07a694a",
     "name": "Wythall Animal Sanctuary",
-    "type": "Full",
     "region": "West Midlands",
     "website": "https://www.wythallanimalsanctuary.org",
     "phone": "01565656512",

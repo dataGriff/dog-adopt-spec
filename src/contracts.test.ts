@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { ListDogsQueryParams, ListRescuesQueryParams, GetDog200Response, IngestRescueSnapshotBody } from './generated/zod.js';
+import type { components } from './generated/openapi.js';
 import { LIST_DOGS_QUERY_SHAPE, LIST_RESCUES_QUERY_SHAPE, normalizeQuery } from './query.js';
 import { ageCategoryFromBirth, PAGE_SIZE_DEFAULT } from './constants.js';
 
@@ -46,6 +47,13 @@ describe('Dog response schema', () => {
 });
 
 describe('RescueSnapshot body schema', () => {
+  it('lets the typed client post a snapshot that leaves defaulted fields out', () => {
+    const body: components['schemas']['RescueSnapshot'] = {
+      capturedAt: '2026-10-19T08:00:00Z', source: { adapter: 'cardiff-dogs-home', url: 'https://www.cardiffdogshome.co.uk/', mode: 'fixture' }, complete: true,
+      dogs: [{ externalId: 'bella-2', name: 'Bella', age: 'Adult', size: 'Medium', gender: 'Female', breeds: ['Staffie'] }],
+    };
+    expect(IngestRescueSnapshotBody.safeParse(body).success).toBe(true);
+  });
   it('fills defaults for optional dog fields', () => {
     const parsed = IngestRescueSnapshotBody.parse({
       capturedAt: '2026-10-19T08:00:00Z', source: { adapter: 'cardiff-dogs-home', url: 'https://www.cardiffdogshome.co.uk/', mode: 'fixture' }, complete: true,
@@ -65,11 +73,10 @@ describe('RescueSnapshot body schema', () => {
 describe('seed data', () => {
   const rescues = JSON.parse(readFileSync(`${root}seed/rescues.json`, 'utf8')) as any[];
   const breeds = JSON.parse(readFileSync(`${root}seed/breeds.json`, 'utf8')) as { name: string; synonyms: string[] }[];
-  it('rescues have unique ids and names, valid types and UK coordinates', () => {
+  it('rescues have unique ids and names, regions and UK coordinates', () => {
     expect(new Set(rescues.map((r) => r.id)).size).toBe(rescues.length);
     expect(new Set(rescues.map((r) => r.name)).size).toBe(rescues.length);
     for (const r of rescues) {
-      expect(['Full', 'Provisional']).toContain(r.type);
       expect(r.region).toBeTruthy();
       if (r.latitude != null) expect(r.latitude).toBeGreaterThan(49);
       if (r.latitude != null) expect(r.latitude).toBeLessThan(61);
@@ -88,5 +95,22 @@ describe('ageCategoryFromBirth', () => {
   const now = new Date('2026-10-19T00:00:00Z');
   it.each([[2026, 'Puppy'], [2025, 'Young'], [2024, 'Young'], [2023, 'Adult'], [2019, 'Adult'], [2018, 'Senior']])('%i -> %s', (year, expected) => {
     expect(ageCategoryFromBirth(year, null, null, now)).toBe(expected);
+  });
+  it.each([
+    ['first', 2025, 'Puppy', 'Young'],
+    ['third', 2023, 'Young', 'Adult'],
+    ['eighth', 2018, 'Adult', 'Senior'],
+  ])('changes on the %s birthday, not a day either side', (_which, year, before, from) => {
+    expect(ageCategoryFromBirth(year, 10, 19, new Date('2026-10-18T23:59:59.999Z'))).toBe(before);
+    expect(ageCategoryFromBirth(year, 10, 19, new Date('2026-10-19T00:00:00Z'))).toBe(from);
+  });
+  it('takes a missing month as July and a missing day as the 1st', () => {
+    expect(ageCategoryFromBirth(2025, null, null, new Date('2026-06-30T23:59:59Z'))).toBe('Puppy');
+    expect(ageCategoryFromBirth(2025, null, null, new Date('2026-07-01T00:00:00Z'))).toBe('Young');
+    expect(ageCategoryFromBirth(2025, 10, null, new Date('2026-10-01T00:00:00Z'))).toBe('Young');
+  });
+  it('a dog born on 29 February has its birthday on 1 March in other years', () => {
+    expect(ageCategoryFromBirth(2024, 2, 29, new Date('2025-02-28T12:00:00Z'))).toBe('Puppy');
+    expect(ageCategoryFromBirth(2024, 2, 29, new Date('2025-03-01T00:00:00Z'))).toBe('Young');
   });
 });

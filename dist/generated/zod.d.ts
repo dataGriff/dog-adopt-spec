@@ -4,7 +4,7 @@
  * Dogs API
  * Public read API for dogs available for adoption at UK rescues, plus the ingest endpoint the finder uses to post rescue snapshots. All responses are JSON; errors are RFC 9457 problem details. Identifiers are UUIDs. Pagination is page based with a hard maximum page size.
  *
- * OpenAPI spec version: 1.0.0
+ * OpenAPI spec version: 1.1.0
  */
 import * as zod from 'zod';
 /**
@@ -146,6 +146,7 @@ export declare const ListDogs400Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
@@ -228,6 +229,7 @@ export declare const GetDog404Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
@@ -262,10 +264,6 @@ export declare const ListRescues200Response: zod.ZodObject<{
     items: zod.ZodArray<zod.ZodObject<{
         id: zod.ZodUUID;
         name: zod.ZodString;
-        type: zod.ZodEnum<{
-            Full: "Full";
-            Provisional: "Provisional";
-        }>;
         region: zod.ZodString;
         website: zod.ZodNullable<zod.ZodURL>;
         phone: zod.ZodNullable<zod.ZodString>;
@@ -300,6 +298,7 @@ export declare const ListRescues400Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
@@ -321,10 +320,6 @@ export declare const getRescue200ResponseDogCountMin = 0;
 export declare const GetRescue200Response: zod.ZodObject<{
     id: zod.ZodUUID;
     name: zod.ZodString;
-    type: zod.ZodEnum<{
-        Full: "Full";
-        Provisional: "Provisional";
-    }>;
     region: zod.ZodString;
     website: zod.ZodNullable<zod.ZodURL>;
     phone: zod.ZodNullable<zod.ZodString>;
@@ -352,6 +347,7 @@ export declare const GetRescue404Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
@@ -460,6 +456,7 @@ export declare const ListRescueDogs404Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
@@ -509,6 +506,7 @@ export declare const GetDailyAvailability400Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
@@ -517,7 +515,7 @@ export declare const GetDailyAvailability400Response: zod.ZodObject<{
     }, zod.z.core.$strict>>>;
 }, zod.z.core.$strict>;
 /**
- * Reconciles a snapshot of the dogs currently listed on a rescue's website into the dogs held for that rescue. Dogs are matched on `externalId` within the rescue. New dogs are created, changed dogs are updated, and when the snapshot is `complete` any dog of that rescue that was previously listed by the finder but is absent from the snapshot is marked `withdrawn`. Dogs with an unknown breed name keep the breed as a free-text `unresolvedBreeds` entry and are not rejected. The call is idempotent on the `Idempotency-Key` header: a replay returns the original result.
+ * Reconciles a snapshot of the dogs currently listed on a rescue's website into the dogs held for that rescue. Dogs are matched on `externalId` within the rescue. New dogs are created, changed dogs are updated, and when the snapshot is `complete` any dog of that rescue that was previously listed by the finder but is absent from the snapshot is marked `withdrawn`. Dogs with an unknown breed name keep the breed as a free-text `unresolvedBreeds` entry and are not rejected. The call is idempotent on the `Idempotency-Key` header: a replay returns the original result, a replay of a snapshot that is still being processed answers 503 and can be retried, and a different body on a used key answers 409, which a retry cannot change.
  * @summary Ingest a rescue snapshot
  */
 export declare const IngestRescueSnapshotParams: zod.ZodObject<{
@@ -633,6 +631,7 @@ export declare const IngestRescueSnapshot400Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
@@ -653,6 +652,7 @@ export declare const IngestRescueSnapshot401Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
@@ -673,6 +673,7 @@ export declare const IngestRescueSnapshot404Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
@@ -693,6 +694,28 @@ export declare const IngestRescueSnapshot409Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
+        internal_error: "internal_error";
+    }>;
+    errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
+        path: zod.ZodString;
+        message: zod.ZodString;
+    }, zod.z.core.$strict>>>;
+}, zod.z.core.$strict>;
+export declare const ingestRescueSnapshot503ResponseStatusMin = 400;
+export declare const ingestRescueSnapshot503ResponseStatusMax = 599;
+export declare const IngestRescueSnapshot503Response: zod.ZodObject<{
+    type: zod.ZodURL;
+    title: zod.ZodString;
+    status: zod.ZodInt;
+    detail: zod.ZodOptional<zod.ZodString>;
+    instance: zod.ZodOptional<zod.ZodString>;
+    errorCode: zod.ZodEnum<{
+        validation_failed: "validation_failed";
+        not_found: "not_found";
+        unauthorized: "unauthorized";
+        idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
@@ -744,6 +767,7 @@ export declare const GetSnapshotResult401Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{
@@ -764,6 +788,7 @@ export declare const GetSnapshotResult404Response: zod.ZodObject<{
         not_found: "not_found";
         unauthorized: "unauthorized";
         idempotency_conflict: "idempotency_conflict";
+        snapshot_in_progress: "snapshot_in_progress";
         internal_error: "internal_error";
     }>;
     errors: zod.ZodOptional<zod.ZodArray<zod.ZodObject<{

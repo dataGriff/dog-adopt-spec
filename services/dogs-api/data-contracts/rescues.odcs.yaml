@@ -2,15 +2,15 @@ apiVersion: v3.2.0
 kind: DataContract
 id: dogadopt-rescues
 name: Rescues
-version: 1.0.0
+version: 1.1.0
 status: active
 domain: Animal Welfare
 tenant: dogadopt
 description:
   purpose: >
     Reference data for UK dog rescue organisations: who they are, where
-    they are and how to contact them. Seeded from the Association of Dogs
-    and Cats Homes membership list and maintained by hand.
+    they are and how to contact them. Seeded with the good quality
+    rescues listed on the original Dog Adopt site and maintained by hand.
   usage: >
     Serving listRescues and getRescue, giving each dog its rescue, and
     computing distance from a person's location. Coordinates are of the
@@ -55,14 +55,6 @@ schema:
         physicalType: text
         required: true
         unique: true
-      - name: type
-        logicalType: string
-        physicalType: text
-        required: true
-        description: ADCH membership type.
-        enum:
-          - value: Full
-          - value: Provisional
       - name: region
         logicalType: string
         physicalType: text

@@ -163,7 +163,7 @@ export interface paths {
         put?: never;
         /**
          * Ingest a rescue snapshot
-         * @description Reconciles a snapshot of the dogs currently listed on a rescue's website into the dogs held for that rescue. Dogs are matched on `externalId` within the rescue. New dogs are created, changed dogs are updated, and when the snapshot is `complete` any dog of that rescue that was previously listed by the finder but is absent from the snapshot is marked `withdrawn`. Dogs with an unknown breed name keep the breed as a free-text `unresolvedBreeds` entry and are not rejected. The call is idempotent on the `Idempotency-Key` header: a replay returns the original result.
+         * @description Reconciles a snapshot of the dogs currently listed on a rescue's website into the dogs held for that rescue. Dogs are matched on `externalId` within the rescue. New dogs are created, changed dogs are updated, and when the snapshot is `complete` any dog of that rescue that was previously listed by the finder but is absent from the snapshot is marked `withdrawn`. Dogs with an unknown breed name keep the breed as a free-text `unresolvedBreeds` entry and are not rejected. The call is idempotent on the `Idempotency-Key` header: a replay returns the original result, a replay of a snapshot that is still being processed answers 503 and can be retried, and a different body on a used key answers 409, which a retry cannot change.
          */
         post: operations["ingestRescueSnapshot"];
         delete?: never;
@@ -214,7 +214,7 @@ export interface components {
              * @description Stable machine-readable code.
              * @enum {string}
              */
-            errorCode: "validation_failed" | "not_found" | "unauthorized" | "idempotency_conflict" | "internal_error";
+            errorCode: "validation_failed" | "not_found" | "unauthorized" | "idempotency_conflict" | "snapshot_in_progress" | "internal_error";
             /** @description Field-level validation errors, when errorCode is validation_failed. */
             errors?: {
                 path: string;
@@ -306,16 +306,10 @@ export interface components {
             items: components["schemas"]["Dog"][];
             meta: components["schemas"]["PageMeta"];
         };
-        /**
-         * @description ADCH membership type.
-         * @enum {string}
-         */
-        RescueType: "Full" | "Provisional";
         Rescue: {
             /** Format: uuid */
             id: string;
             name: string;
-            type: components["schemas"]["RescueType"];
             region: string;
             /** Format: uri */
             website: string | null;
@@ -365,39 +359,39 @@ export interface components {
             externalId: string;
             name: string;
             /** @default available */
-            status: components["schemas"]["FoundDogStatus"];
+            status?: components["schemas"]["FoundDogStatus"];
             age: components["schemas"]["AgeCategory"];
             size: components["schemas"]["DogSize"];
             gender: components["schemas"]["Gender"];
             /** @description Breed names as written on the site; the API resolves synonyms. */
             breeds: string[];
             /** @default null */
-            goodWithKids: components["schemas"]["Compatibility"];
+            goodWithKids?: components["schemas"]["Compatibility"];
             /** @default null */
-            goodWithDogs: components["schemas"]["Compatibility"];
+            goodWithDogs?: components["schemas"]["Compatibility"];
             /** @default null */
-            goodWithCats: components["schemas"]["Compatibility"];
+            goodWithCats?: components["schemas"]["Compatibility"];
             /**
              * Format: uri
              * @default null
              */
-            profileUrl: string | null;
+            profileUrl?: string | null;
             /**
              * Format: uri
              * @default null
              */
-            imageUrl: string | null;
+            imageUrl?: string | null;
             /** @default null */
-            birthYear: number | null;
+            birthYear?: number | null;
             /** @default null */
-            birthMonth: number | null;
+            birthMonth?: number | null;
             /** @default null */
-            birthDay: number | null;
+            birthDay?: number | null;
             /**
              * Format: date
              * @default null
              */
-            rescueSinceDate: string | null;
+            rescueSinceDate?: string | null;
         };
         SnapshotSource: {
             /** @description The finder adapter name, e.g. cardiff-dogs-home. */
@@ -731,8 +725,17 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
-            /** @description The Idempotency-Key was already used with a different body. */
+            /** @description The Idempotency-Key was already used with a different body. Final; a retry gets the same answer. */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The same snapshot is still being processed under this Idempotency-Key (errorCode snapshot_in_progress). Retry later with the same key and body. */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

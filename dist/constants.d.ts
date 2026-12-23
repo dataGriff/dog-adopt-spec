@@ -6,7 +6,6 @@ export declare const FOUND_DOG_STATUSES: readonly ["available", "reserved", "fos
 export declare const AGE_CATEGORIES: readonly ["Puppy", "Young", "Adult", "Senior"];
 export declare const DOG_SIZES: readonly ["Small", "Medium", "Large"];
 export declare const GENDERS: readonly ["Male", "Female"];
-export declare const RESCUE_TYPES: readonly ["Full", "Provisional"];
 export declare const PAGE_SIZE_DEFAULT = 24;
 export declare const PAGE_SIZE_MAX = 100;
 export declare const SNAPSHOT_MAX_DOGS = 2000;
@@ -42,6 +41,7 @@ export declare const PROBLEM_TYPES: {
     readonly not_found: "https://api.dogadopt.co.uk/problems/not-found";
     readonly unauthorized: "https://api.dogadopt.co.uk/problems/unauthorized";
     readonly idempotency_conflict: "https://api.dogadopt.co.uk/problems/idempotency-conflict";
+    readonly snapshot_in_progress: "https://api.dogadopt.co.uk/problems/snapshot-in-progress";
     readonly internal_error: "https://api.dogadopt.co.uk/problems/internal";
 };
 /**
@@ -49,5 +49,7 @@ export declare const PROBLEM_TYPES: {
  * description defines it. Month and day are optional; a missing month is
  * taken as July, a missing day as the 1st, so an age is never over-stated
  * by more than half a year.
+ * Ages are completed calendar years in UTC, so the category changes on the
+ * birthday itself.
  */
 export declare function ageCategoryFromBirth(birthYear: number, birthMonth: number | null | undefined, birthDay: number | null | undefined, now?: Date): 'Puppy' | 'Young' | 'Adult' | 'Senior';

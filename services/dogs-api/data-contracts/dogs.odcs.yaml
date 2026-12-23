@@ -2,7 +2,7 @@ apiVersion: v3.2.0
 kind: DataContract
 id: dogadopt-dogs
 name: Dogs
-version: 1.1.0
+version: 1.2.0
 status: active
 domain: Animal Welfare
 tenant: dogadopt
@@ -310,7 +310,8 @@ schema:
       claimed (status pending) before any dog is written, so a concurrent
       replay of the same key cannot double-apply; it becomes done with its
       result, or failed, in which case the same key and body may be
-      re-processed.
+      re-processed. A pending row whose attempt has stopped writing is
+      abandoned, and a replay of the same key and body takes it over.
     properties:
       - name: id
         logicalType: string
@@ -340,6 +341,7 @@ schema:
         logicalType: date
         physicalType: text
         required: true
+        description: When processing finished. While status is pending, when the attempt last wrote, which is how an abandoned one is recognised.
       - name: adapter
         logicalType: string
         physicalType: text
@@ -359,7 +361,7 @@ schema:
         description: Where the snapshot is in processing.
         enum:
           - value: pending
-            description: Claimed; dogs are being written. A replay of the same key answers 409 until it is done.
+            description: Claimed; dogs are being written. A replay of the same key and body answers 503 until it is done, or takes over if the attempt was abandoned.
           - value: done
             description: Applied; result holds the SnapshotResult returned to the caller.
           - value: failed

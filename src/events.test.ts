@@ -59,6 +59,32 @@ describe('finder AsyncAPI examples', () => {
   });
 });
 
+describe('event subjects', () => {
+  const id = '1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d';
+  const ref = { dogId: id, rescueId: id, externalId: 'bella-2', snapshotId: id, status: 'available' as const };
+  const time = '2026-10-19T08:00:00Z';
+  const cases = [
+    ['SnapshotCaptured', finder, snapshotCapturedEvent, EVENT_TYPES.finderSnapshotCaptured, EVENT_SOURCES.finder, { rescueId: id, snapshot: { capturedAt: time, source: { adapter: 'cardiff-dogs-home', url: 'https://www.cardiffdogshome.co.uk/', mode: 'fixture' }, complete: true, dogs: [] } }],
+    ['DogListed', dogsApi, dogListedEvent, EVENT_TYPES.dogListed, EVENT_SOURCES.dogsApi, { ...ref, name: 'Bella' }],
+    ['DogUpdated', dogsApi, dogUpdatedEvent, EVENT_TYPES.dogUpdated, EVENT_SOURCES.dogsApi, { ...ref, changedFields: ['name'] }],
+    ['DogWithdrawn', dogsApi, dogWithdrawnEvent, EVENT_TYPES.dogWithdrawn, EVENT_SOURCES.dogsApi, { ...ref, status: 'withdrawn', lastSeenAt: time }],
+  ] as const;
+  it.each(cases)('%s needs a UUID subject in both schemas', (name, doc, schema, type, source, data) => {
+    const validate = jsonSchemaValidator(doc, name);
+    const good = makeEvent(type, source, id, data);
+    expect(validate(good), JSON.stringify(validate.errors)).toBe(true);
+    expect(schema.safeParse(good).success).toBe(true);
+    const bad = { ...good, subject: 'not-a-uuid' };
+    expect(validate(bad)).toBe(false);
+    expect(schema.safeParse(bad).success).toBe(false);
+  });
+  it('AdapterFailed takes any string subject in both schemas', () => {
+    const event = makeEvent(EVENT_TYPES.finderAdapterFailed, EVENT_SOURCES.finder, 'not-a-uuid', { rescueId: id, adapter: 'cardiff-dogs-home', mode: 'fixture' as const, message: 'boom' });
+    expect(jsonSchemaValidator(finder, 'AdapterFailed')(event)).toBe(true);
+    expect(adapterFailedEvent.safeParse(event).success).toBe(true);
+  });
+});
+
 describe('dogs-api AsyncAPI', () => {
   const ref = { dogId: '2b7c0d5a-9c3e-4f0a-8a1b-7e6d5c4b3a21', rescueId: '1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d', externalId: 'bella-2', snapshotId: '9d8c7b6a-5f4e-4d3c-8b2a-1f0e9d8c7b6a', status: 'available' as const };
   it('DogListed example validates against both', () => {

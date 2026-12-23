@@ -58,7 +58,7 @@ Install it from git, pinned to a commit so an install without the lockfile resol
 "@dogadopt/contracts": "github:dataGriff/dog-adopt-spec#<commit sha>"
 ```
 
-`dist/` is committed so no build runs on install. CI fails if `dist/` or `src/generated/` is stale.
+`dist/` is committed so no build runs on install. Keep it that way: npm and pnpm prepare a git dependency when its `package.json` has a lifecycle script such as `prepack` or `prepare`, and npm also does so for one named `build`, so the package has none of these. CI fails if `dist/` or `src/generated/` is stale.
 
 ## Working on the contracts
 
@@ -67,11 +67,11 @@ pnpm install
 pnpm validate      # lint OpenAPI (Redocly), parse AsyncAPI, parse Gherkin, check data contracts and manifests
 pnpm generate      # regenerate src/generated and dist from the YAML
 pnpm test          # zod <-> AsyncAPI JSON Schema agreement, query normalisation, seed data
-pnpm build         # all of the above plus typecheck
+pnpm verify        # all of the above plus typecheck
 pnpm check:drift   # what CI runs: generate, then fail on any diff
 ```
 
-Change a contract, bump the `version` in the artifact and in its `service.yaml`, run `pnpm build`, commit the regenerated output with the change.
+Change a contract, bump the `version` in the artifact and in its `service.yaml`, run `pnpm verify`, commit the regenerated output with the change.
 
 ### Conventions
 

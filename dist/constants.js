@@ -7,7 +7,6 @@ export const FOUND_DOG_STATUSES = ['available', 'reserved', 'fostered', 'on_hold
 export const AGE_CATEGORIES = ['Puppy', 'Young', 'Adult', 'Senior'];
 export const DOG_SIZES = ['Small', 'Medium', 'Large'];
 export const GENDERS = ['Male', 'Female'];
-export const RESCUE_TYPES = ['Full', 'Provisional'];
 export const PAGE_SIZE_DEFAULT = 24;
 export const PAGE_SIZE_MAX = 100;
 export const SNAPSHOT_MAX_DOGS = 2000;
@@ -43,6 +42,7 @@ export const PROBLEM_TYPES = {
     not_found: 'https://api.dogadopt.co.uk/problems/not-found',
     unauthorized: 'https://api.dogadopt.co.uk/problems/unauthorized',
     idempotency_conflict: 'https://api.dogadopt.co.uk/problems/idempotency-conflict',
+    snapshot_in_progress: 'https://api.dogadopt.co.uk/problems/snapshot-in-progress',
     internal_error: 'https://api.dogadopt.co.uk/problems/internal',
 };
 /**
@@ -50,10 +50,15 @@ export const PROBLEM_TYPES = {
  * description defines it. Month and day are optional; a missing month is
  * taken as July, a missing day as the 1st, so an age is never over-stated
  * by more than half a year.
+ * Ages are completed calendar years in UTC, so the category changes on the
+ * birthday itself.
  */
 export function ageCategoryFromBirth(birthYear, birthMonth, birthDay, now = new Date()) {
-    const birth = Date.UTC(birthYear, (birthMonth ?? 7) - 1, birthDay ?? 1);
-    const years = (now.getTime() - birth) / (365.25 * 24 * 60 * 60 * 1000);
+    const month = birthMonth ?? 7;
+    const day = birthDay ?? 1;
+    const nowMonth = now.getUTCMonth() + 1;
+    const hadBirthday = nowMonth > month || (nowMonth === month && now.getUTCDate() >= day);
+    const years = now.getUTCFullYear() - birthYear - (hadBirthday ? 0 : 1);
     if (years < 1)
         return 'Puppy';
     if (years < 3)

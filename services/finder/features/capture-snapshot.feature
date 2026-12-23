@@ -74,6 +74,12 @@ Feature: Capturing a rescue snapshot
       | 429    | retried |
       | 503    | retried |
 
+  Scenario: A snapshot the API is still processing is retried, not dropped
+    Given a "SnapshotCaptured" message was posted and that attempt is still running
+    When the message is delivered again and the API answers 503 with errorCode "snapshot_in_progress"
+    Then the message is retried
+    And if the first attempt fails, a later retry with the same Idempotency-Key stores the snapshot
+
   Scenario: An adapter failure is reported, not swallowed
     Given the fixture for "cardiff-dogs-home" is unparseable
     When "cardiff-dogs-home" is run in fixture mode
