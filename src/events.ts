@@ -6,13 +6,13 @@ import { z } from 'zod';
 import { IngestRescueSnapshotBody } from './generated/zod.js';
 import { DOG_STATUSES, EVENT_SOURCES, EVENT_TYPES } from './constants.js';
 
-const envelope = <T extends string, S extends string, D extends z.ZodTypeAny>(type: T, source: S, data: D) =>
+const envelope = <T extends string, S extends string, D extends z.ZodTypeAny, U extends z.ZodTypeAny>(type: T, source: S, subject: U, data: D) =>
   z.object({
     specversion: z.literal('1.0'),
     id: z.uuid(),
     source: z.literal(source),
     type: z.literal(type),
-    subject: z.string(),
+    subject,
     time: z.iso.datetime({ offset: true }),
     datacontenttype: z.literal('application/json'),
     data,
@@ -23,6 +23,7 @@ export const rescueSnapshotSchema = IngestRescueSnapshotBody;
 export const snapshotCapturedEvent = envelope(
   EVENT_TYPES.finderSnapshotCaptured,
   EVENT_SOURCES.finder,
+  z.uuid(),
   z.object({ rescueId: z.uuid(), snapshot: rescueSnapshotSchema }).strict(),
 );
 export type SnapshotCapturedEvent = z.infer<typeof snapshotCapturedEvent>;
@@ -30,6 +31,7 @@ export type SnapshotCapturedEvent = z.infer<typeof snapshotCapturedEvent>;
 export const adapterFailedEvent = envelope(
   EVENT_TYPES.finderAdapterFailed,
   EVENT_SOURCES.finder,
+  z.string(),
   z.object({
     rescueId: z.uuid(),
     adapter: z.string(),
@@ -48,13 +50,13 @@ const dogRef = z.object({
   status: z.enum(DOG_STATUSES),
 });
 
-export const dogListedEvent = envelope(EVENT_TYPES.dogListed, EVENT_SOURCES.dogsApi, dogRef.extend({ name: z.string() }));
+export const dogListedEvent = envelope(EVENT_TYPES.dogListed, EVENT_SOURCES.dogsApi, z.uuid(), dogRef.extend({ name: z.string() }));
 export type DogListedEvent = z.infer<typeof dogListedEvent>;
 
-export const dogUpdatedEvent = envelope(EVENT_TYPES.dogUpdated, EVENT_SOURCES.dogsApi, dogRef.extend({ changedFields: z.array(z.string()).min(1) }));
+export const dogUpdatedEvent = envelope(EVENT_TYPES.dogUpdated, EVENT_SOURCES.dogsApi, z.uuid(), dogRef.extend({ changedFields: z.array(z.string()).min(1) }));
 export type DogUpdatedEvent = z.infer<typeof dogUpdatedEvent>;
 
-export const dogWithdrawnEvent = envelope(EVENT_TYPES.dogWithdrawn, EVENT_SOURCES.dogsApi, dogRef.extend({ lastSeenAt: z.iso.datetime({ offset: true }) }));
+export const dogWithdrawnEvent = envelope(EVENT_TYPES.dogWithdrawn, EVENT_SOURCES.dogsApi, z.uuid(), dogRef.extend({ lastSeenAt: z.iso.datetime({ offset: true }) }));
 export type DogWithdrawnEvent = z.infer<typeof dogWithdrawnEvent>;
 
 export type FinderEvent = SnapshotCapturedEvent | AdapterFailedEvent;

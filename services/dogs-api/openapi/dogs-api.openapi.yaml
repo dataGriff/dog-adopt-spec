@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Dogs API
-  version: 1.0.0
+  version: 1.1.0
   description: >
     Public read API for dogs available for adoption at UK rescues, plus the
     ingest endpoint the finder uses to post rescue snapshots. All responses
@@ -321,7 +321,9 @@ paths:
         the snapshot is marked `withdrawn`. Dogs with an unknown breed name
         keep the breed as a free-text `unresolvedBreeds` entry and are not
         rejected. The call is idempotent on the `Idempotency-Key` header:
-        a replay returns the original result.
+        a replay returns the original result, a replay of a snapshot that is
+        still being processed answers 503 and can be retried, and a different
+        body on a used key answers 409, which a retry cannot change.
       security:
         - serviceToken: []
       parameters:
@@ -354,7 +356,16 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
         '409':
-          description: The Idempotency-Key was already used with a different body.
+          description: The Idempotency-Key was already used with a different body. Final; a retry gets the same answer.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: >
+            The same snapshot is still being processed under this
+            Idempotency-Key (errorCode snapshot_in_progress). Retry later with
+            the same key and body.
           content:
             application/problem+json:
               schema:
@@ -485,6 +496,7 @@ components:
             - not_found
             - unauthorized
             - idempotency_conflict
+            - snapshot_in_progress
             - internal_error
         errors:
           type: array
@@ -682,17 +694,11 @@ components:
         meta:
           $ref: '#/components/schemas/PageMeta'
 
-    RescueType:
-      type: string
-      description: ADCH membership type.
-      enum: [Full, Provisional]
-
     Rescue:
       type: object
       required:
         - id
         - name
-        - type
         - region
         - website
         - phone
@@ -713,8 +719,6 @@ components:
           format: uuid
         name:
           type: string
-        type:
-          $ref: '#/components/schemas/RescueType'
         region:
           type: string
         website:

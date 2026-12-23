@@ -6,7 +6,7 @@
  * Dogs API
  * Public read API for dogs available for adoption at UK rescues, plus the ingest endpoint the finder uses to post rescue snapshots. All responses are JSON; errors are RFC 9457 problem details. Identifiers are UUIDs. Pagination is page based with a hard maximum page size.
  *
- * OpenAPI spec version: 1.0.0
+ * OpenAPI spec version: 1.1.0
  */
 import * as zod from 'zod';
 
@@ -133,7 +133,7 @@ export const ListDogs400Response = zod.strictObject({
   "status": zod.int().min(listDogs400ResponseStatusMin).max(listDogs400ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()
@@ -203,7 +203,7 @@ export const GetDog404Response = zod.strictObject({
   "status": zod.int().min(getDog404ResponseStatusMin).max(getDog404ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()
@@ -254,7 +254,6 @@ export const ListRescues200Response = zod.strictObject({
   "items": zod.array(zod.strictObject({
   "id": zod.uuid(),
   "name": zod.string(),
-  "type": zod.enum(['Full', 'Provisional']).describe('ADCH membership type.'),
   "region": zod.string(),
   "website": zod.url().nullable(),
   "phone": zod.string().nullable(),
@@ -288,7 +287,7 @@ export const ListRescues400Response = zod.strictObject({
   "status": zod.int().min(listRescues400ResponseStatusMin).max(listRescues400ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()
@@ -316,7 +315,6 @@ export const getRescue200ResponseDogCountMin = 0;
 export const GetRescue200Response = zod.strictObject({
   "id": zod.uuid(),
   "name": zod.string(),
-  "type": zod.enum(['Full', 'Provisional']).describe('ADCH membership type.'),
   "region": zod.string(),
   "website": zod.url().nullable(),
   "phone": zod.string().nullable(),
@@ -343,7 +341,7 @@ export const GetRescue404Response = zod.strictObject({
   "status": zod.int().min(getRescue404ResponseStatusMin).max(getRescue404ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()
@@ -441,7 +439,7 @@ export const ListRescueDogs404Response = zod.strictObject({
   "status": zod.int().min(listRescueDogs404ResponseStatusMin).max(listRescueDogs404ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()
@@ -496,7 +494,7 @@ export const GetDailyAvailability400Response = zod.strictObject({
   "status": zod.int().min(getDailyAvailability400ResponseStatusMin).max(getDailyAvailability400ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()
@@ -505,7 +503,7 @@ export const GetDailyAvailability400Response = zod.strictObject({
 
 
 /**
- * Reconciles a snapshot of the dogs currently listed on a rescue's website into the dogs held for that rescue. Dogs are matched on `externalId` within the rescue. New dogs are created, changed dogs are updated, and when the snapshot is `complete` any dog of that rescue that was previously listed by the finder but is absent from the snapshot is marked `withdrawn`. Dogs with an unknown breed name keep the breed as a free-text `unresolvedBreeds` entry and are not rejected. The call is idempotent on the `Idempotency-Key` header: a replay returns the original result.
+ * Reconciles a snapshot of the dogs currently listed on a rescue's website into the dogs held for that rescue. Dogs are matched on `externalId` within the rescue. New dogs are created, changed dogs are updated, and when the snapshot is `complete` any dog of that rescue that was previously listed by the finder but is absent from the snapshot is marked `withdrawn`. Dogs with an unknown breed name keep the breed as a free-text `unresolvedBreeds` entry and are not rejected. The call is idempotent on the `Idempotency-Key` header: a replay returns the original result, a replay of a snapshot that is still being processed answers 503 and can be retried, and a different body on a used key answers 409, which a retry cannot change.
  * @summary Ingest a rescue snapshot
  */
 export const IngestRescueSnapshotParams = zod.strictObject({
@@ -624,7 +622,7 @@ export const IngestRescueSnapshot400Response = zod.strictObject({
   "status": zod.int().min(ingestRescueSnapshot400ResponseStatusMin).max(ingestRescueSnapshot400ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()
@@ -642,7 +640,7 @@ export const IngestRescueSnapshot401Response = zod.strictObject({
   "status": zod.int().min(ingestRescueSnapshot401ResponseStatusMin).max(ingestRescueSnapshot401ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()
@@ -660,7 +658,7 @@ export const IngestRescueSnapshot404Response = zod.strictObject({
   "status": zod.int().min(ingestRescueSnapshot404ResponseStatusMin).max(ingestRescueSnapshot404ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()
@@ -678,7 +676,25 @@ export const IngestRescueSnapshot409Response = zod.strictObject({
   "status": zod.int().min(ingestRescueSnapshot409ResponseStatusMin).max(ingestRescueSnapshot409ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
+  "errors": zod.array(zod.strictObject({
+  "path": zod.string(),
+  "message": zod.string()
+})).optional().describe('Field-level validation errors, when errorCode is validation_failed.')
+}).describe('RFC 9457 problem details.')
+
+export const ingestRescueSnapshot503ResponseStatusMin = 400;
+export const ingestRescueSnapshot503ResponseStatusMax = 599;
+
+
+
+export const IngestRescueSnapshot503Response = zod.strictObject({
+  "type": zod.url().describe('A URI identifying the problem type, e.g. https://api.dogadopt.co.uk/problems/validation.'),
+  "title": zod.string(),
+  "status": zod.int().min(ingestRescueSnapshot503ResponseStatusMin).max(ingestRescueSnapshot503ResponseStatusMax),
+  "detail": zod.string().optional(),
+  "instance": zod.string().optional(),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()
@@ -738,7 +754,7 @@ export const GetSnapshotResult401Response = zod.strictObject({
   "status": zod.int().min(getSnapshotResult401ResponseStatusMin).max(getSnapshotResult401ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()
@@ -756,7 +772,7 @@ export const GetSnapshotResult404Response = zod.strictObject({
   "status": zod.int().min(getSnapshotResult404ResponseStatusMin).max(getSnapshotResult404ResponseStatusMax),
   "detail": zod.string().optional(),
   "instance": zod.string().optional(),
-  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'internal_error']).describe('Stable machine-readable code.'),
+  "errorCode": zod.enum(['validation_failed', 'not_found', 'unauthorized', 'idempotency_conflict', 'snapshot_in_progress', 'internal_error']).describe('Stable machine-readable code.'),
   "errors": zod.array(zod.strictObject({
   "path": zod.string(),
   "message": zod.string()

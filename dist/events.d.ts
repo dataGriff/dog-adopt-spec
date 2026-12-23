@@ -52,7 +52,7 @@ export declare const snapshotCapturedEvent: z.ZodObject<{
     id: z.ZodUUID;
     source: z.ZodLiteral<"/finder">;
     type: z.ZodLiteral<"uk.co.dogadopt.finder.snapshot.captured.v1">;
-    subject: z.ZodString;
+    subject: z.ZodUUID;
     time: z.ZodISODateTime;
     datacontenttype: z.ZodLiteral<"application/json">;
     data: z.ZodObject<{
@@ -133,7 +133,7 @@ export declare const dogListedEvent: z.ZodObject<{
     id: z.ZodUUID;
     source: z.ZodLiteral<"/dogs-api">;
     type: z.ZodLiteral<"uk.co.dogadopt.dogs.listed.v1">;
-    subject: z.ZodString;
+    subject: z.ZodUUID;
     time: z.ZodISODateTime;
     datacontenttype: z.ZodLiteral<"application/json">;
     data: z.ZodObject<{
@@ -158,7 +158,7 @@ export declare const dogUpdatedEvent: z.ZodObject<{
     id: z.ZodUUID;
     source: z.ZodLiteral<"/dogs-api">;
     type: z.ZodLiteral<"uk.co.dogadopt.dogs.updated.v1">;
-    subject: z.ZodString;
+    subject: z.ZodUUID;
     time: z.ZodISODateTime;
     datacontenttype: z.ZodLiteral<"application/json">;
     data: z.ZodObject<{
@@ -183,7 +183,7 @@ export declare const dogWithdrawnEvent: z.ZodObject<{
     id: z.ZodUUID;
     source: z.ZodLiteral<"/dogs-api">;
     type: z.ZodLiteral<"uk.co.dogadopt.dogs.withdrawn.v1">;
-    subject: z.ZodString;
+    subject: z.ZodUUID;
     time: z.ZodISODateTime;
     datacontenttype: z.ZodLiteral<"application/json">;
     data: z.ZodObject<{

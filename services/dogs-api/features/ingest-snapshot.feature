@@ -88,17 +88,30 @@ Feature: Ingesting a rescue snapshot
     And "Bella" is stored
 
   Scenario: Replaying an Idempotency-Key returns the original result
-    Given a snapshot was posted with Idempotency-Key "snap-1" and created 2 dogs
-    When the same body is posted again with Idempotency-Key "snap-1"
+    Given a snapshot was posted with Idempotency-Key "snapshot-1" and created 2 dogs
+    When the same body is posted again with Idempotency-Key "snapshot-1"
     Then the response status is 200
     And the same snapshotId and counts are returned
     And no further dogs are created and no further events are published
 
   Scenario: A different body on a used Idempotency-Key is rejected
-    Given a snapshot was posted with Idempotency-Key "snap-1"
-    When a different snapshot is posted with Idempotency-Key "snap-1"
+    Given a snapshot was posted with Idempotency-Key "snapshot-1"
+    When a different snapshot is posted with Idempotency-Key "snapshot-1"
     Then the response status is 409
     And the problem body has errorCode "idempotency_conflict"
+
+  Scenario: Replaying a snapshot that is still being processed is told to retry
+    Given a snapshot posted with Idempotency-Key "snapshot-1" is still being processed
+    When the same body is posted again with Idempotency-Key "snapshot-1"
+    Then the response status is 503
+    And the problem body has errorCode "snapshot_in_progress"
+    And nothing further is stored
+
+  Scenario: An abandoned snapshot is taken over by a replay
+    Given processing of a snapshot posted with Idempotency-Key "snapshot-1" stopped part way without finishing
+    When the same body is posted again with Idempotency-Key "snapshot-1" after the claim has expired
+    Then the response status is 200
+    And every dog in the snapshot is stored once, with no duplicate status event
 
   Scenario: The result of a snapshot can be fetched later
     Given a snapshot was posted and returned snapshotId S

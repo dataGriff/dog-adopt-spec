@@ -25,7 +25,6 @@ export type Compatibility = components['schemas']['Compatibility'];
 export type Rescue = components['schemas']['Rescue'];
 export type RescuePage = components['schemas']['RescuePage'];
 export type RescueSummary = components['schemas']['RescueSummary'];
-export type RescueType = components['schemas']['RescueType'];
 export type Breed = components['schemas']['Breed'];
 export type PageMeta = components['schemas']['PageMeta'];
 export type FoundDog = components['schemas']['FoundDog'];

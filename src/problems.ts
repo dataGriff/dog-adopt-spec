@@ -12,6 +12,7 @@ export const PROBLEM_TITLES: Record<ErrorCode, string> = {
   not_found: 'No such resource',
   unauthorized: 'Missing or invalid service token',
   idempotency_conflict: 'Idempotency-Key already used with a different body',
+  snapshot_in_progress: 'The snapshot is still being processed; retry later',
   internal_error: 'Something went wrong',
 };
 
@@ -20,6 +21,7 @@ export const PROBLEM_STATUSES: Record<ErrorCode, number> = {
   not_found: 404,
   unauthorized: 401,
   idempotency_conflict: 409,
+  snapshot_in_progress: 503,
   internal_error: 500,
 };
 
@@ -44,10 +46,9 @@ export function problem(code: ErrorCode, { detail, instance, errors }: ProblemOp
 
 /** A Response carrying a Problem body as application/problem+json. */
 export function problemResponse(code: ErrorCode, options: ProblemOptions = {}, headers: HeadersInit = {}): Response {
-  return new Response(JSON.stringify(problem(code, options)), {
-    status: PROBLEM_STATUSES[code],
-    headers: { 'content-type': 'application/problem+json', ...headers },
-  });
+  const merged = new Headers(headers);
+  if (!merged.has('content-type')) merged.set('content-type', 'application/problem+json');
+  return new Response(JSON.stringify(problem(code, options)), { status: PROBLEM_STATUSES[code], headers: merged });
 }
 
 /** Thrown anywhere in a handler; an error middleware turns it into problemResponse. */

@@ -16,9 +16,9 @@ tasks:
   test:
     desc: Run the package tests
     cmds: [pnpm test]
-  build:
+  verify:
     desc: Validate, generate, typecheck and test
-    cmds: [pnpm build]
+    cmds: [pnpm verify]
   check:
     desc: What CI runs
     cmds: [pnpm validate, pnpm check:drift, pnpm typecheck, pnpm test]

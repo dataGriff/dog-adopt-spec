@@ -4,7 +4,7 @@ name: finder
 title: Finder
 domain: Animal Welfare
 owner: dogadopt
-version: 1.0.0
+version: 1.1.0
 summary: >
   Captures the dogs listed on each rescue website as a snapshot. One
   adapter per rescue site parses the site's HTML into the shared
@@ -22,7 +22,7 @@ artifacts:
     summary: Snapshot captured and adapter failed events carried on the finder queue.
   - kind: feature
     path: features/capture-snapshot.feature
-    version: 1.0.0
+    version: 1.1.0
     gated: true
     summary: Acceptance criteria for capturing, queuing and posting rescue snapshots.
 produces:

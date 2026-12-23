@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Dogs API",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Public read API for dogs available for adoption at UK rescues, plus the ingest endpoint the finder uses to post rescue snapshots. All responses are JSON; errors are RFC 9457 problem details. Identifiers are UUIDs. Pagination is page based with a hard maximum page size.\n",
     "contact": {
       "name": "dogadopt",
@@ -486,7 +486,7 @@
           "ingest"
         ],
         "summary": "Ingest a rescue snapshot",
-        "description": "Reconciles a snapshot of the dogs currently listed on a rescue's website into the dogs held for that rescue. Dogs are matched on `externalId` within the rescue. New dogs are created, changed dogs are updated, and when the snapshot is `complete` any dog of that rescue that was previously listed by the finder but is absent from the snapshot is marked `withdrawn`. Dogs with an unknown breed name keep the breed as a free-text `unresolvedBreeds` entry and are not rejected. The call is idempotent on the `Idempotency-Key` header: a replay returns the original result.\n",
+        "description": "Reconciles a snapshot of the dogs currently listed on a rescue's website into the dogs held for that rescue. Dogs are matched on `externalId` within the rescue. New dogs are created, changed dogs are updated, and when the snapshot is `complete` any dog of that rescue that was previously listed by the finder but is absent from the snapshot is marked `withdrawn`. Dogs with an unknown breed name keep the breed as a free-text `unresolvedBreeds` entry and are not rejected. The call is idempotent on the `Idempotency-Key` header: a replay returns the original result, a replay of a snapshot that is still being processed answers 503 and can be retried, and a different body on a used key answers 409, which a retry cannot change.\n",
         "security": [
           {
             "serviceToken": []
@@ -539,7 +539,17 @@
             "$ref": "#/components/responses/NotFound"
           },
           "409": {
-            "description": "The Idempotency-Key was already used with a different body.",
+            "description": "The Idempotency-Key was already used with a different body. Final; a retry gets the same answer.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The same snapshot is still being processed under this Idempotency-Key (errorCode snapshot_in_progress). Retry later with the same key and body.\n",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -733,6 +743,7 @@
               "not_found",
               "unauthorized",
               "idempotency_conflict",
+              "snapshot_in_progress",
               "internal_error"
             ]
           },
@@ -1039,20 +1050,11 @@
           }
         }
       },
-      "RescueType": {
-        "type": "string",
-        "description": "ADCH membership type.",
-        "enum": [
-          "Full",
-          "Provisional"
-        ]
-      },
       "Rescue": {
         "type": "object",
         "required": [
           "id",
           "name",
-          "type",
           "region",
           "website",
           "phone",
@@ -1075,9 +1077,6 @@
           },
           "name": {
             "type": "string"
-          },
-          "type": {
-            "$ref": "#/components/schemas/RescueType"
           },
           "region": {
             "type": "string"

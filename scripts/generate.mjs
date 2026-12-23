@@ -19,7 +19,7 @@ run('npx redocly bundle services/dogs-api/openapi/dogs-api.openapi.yaml -o dist/
 const openapi = JSON.parse(readFileSync(`${root}dist/openapi.json`, 'utf8'));
 
 // 2. TypeScript types for every path, operation and schema.
-const ast = await openapiTS(openapi, { exportType: false, enum: false });
+const ast = await openapiTS(openapi, { exportType: false, enum: false, defaultNonNullable: false });
 writeFileSync(`${root}src/generated/openapi.d.ts`, `/* eslint-disable */\n// Generated from services/dogs-api/openapi/dogs-api.openapi.yaml. Do not edit.\n${astToString(ast)}`);
 
 // 3. Zod schemas per operation (params, query, headers, body, responses).
