@@ -11,9 +11,14 @@ Feature: Capturing a rescue snapshot
   is, the finder must be fully exercisable from saved fixtures and must
   not contact any rescue website unless explicitly enabled.
 
+  The fixtures describe invented dogs, so they must never reach the public
+  site. Fixture runs are refused unless ALLOW_FIXTURE_RUNS is "true", which
+  is only set for local development.
+
   Background:
     Given the adapter "cardiff-dogs-home" is registered for rescue "Cardiff Dogs Home"
     And saved fixture HTML exists for "cardiff-dogs-home"
+    And ALLOW_FIXTURE_RUNS is "true" unless a scenario says otherwise
 
   Scenario: An adapter parses fixtures into a valid snapshot
     When "cardiff-dogs-home" is run in fixture mode
@@ -35,12 +40,30 @@ Feature: Capturing a rescue snapshot
     Then no HTTP request is made to any rescue website
     And the run fails with a message saying live fetching is disabled
 
-  Scenario: Live fetching can be enabled for one adapter at a time
+  Scenario: Live fetching is enabled adapter by adapter
     Given FINDER_LIVE_FETCH is "cardiff-dogs-home"
     When "cardiff-dogs-home" is run in live mode
     Then the listing page and each dog page are fetched with the finder's User-Agent
     And requests to the same host are at least 1 second apart
     And source.mode is "live"
+
+  Scenario: Several adapters can be live together
+    Given FINDER_LIVE_FETCH is a comma-separated list naming two registered adapters
+    When each of them is run in live mode
+    Then both fetch their rescue's website
+    And an adapter the list does not name still fails with a message saying live fetching is disabled
+
+  Scenario: Fixture runs are refused outside development
+    Given ALLOW_FIXTURE_RUNS is unset
+    When "cardiff-dogs-home" is run in fixture mode
+    Then the run fails with a message saying fixture runs are disabled
+    And no "SnapshotCaptured" message is sent
+
+  Scenario: The schedule only runs live adapters
+    Given an adapter that FINDER_LIVE_FETCH does not name
+    When the schedule fires
+    Then nothing is run and no message is sent for that adapter
+    And adapters that FINDER_LIVE_FETCH names are run in live mode
 
   Scenario: The schedule ships disabled
     Then the worker configuration has no enabled cron trigger
@@ -68,7 +91,8 @@ Feature: Capturing a rescue snapshot
       | status | outcome |
       | 200    | acked   |
       | 400    | acked   |
-      | 401    | acked   |
+      | 401    | retried |
+      | 403    | retried |
       | 404    | acked   |
       | 409    | acked   |
       | 429    | retried |
@@ -79,6 +103,17 @@ Feature: Capturing a rescue snapshot
     When the message is delivered again and the API answers 503 with errorCode "snapshot_in_progress"
     Then the message is retried
     And if the first attempt fails, a later retry with the same Idempotency-Key stores the snapshot
+
+  Scenario: A snapshot that cannot be delivered is kept
+    Given a "SnapshotCaptured" message has used all its retries
+    Then it is moved to the dead-letter queue, not deleted
+    And it can be sent again with the same Idempotency-Key
+
+  Scenario: Fixing a wrong service token lets waiting snapshots through
+    Given the API answers 401 because the finder's service token is wrong
+    When the token is corrected
+    Then snapshots still being retried are stored on their next attempt
+    And snapshots already in the dead-letter queue are stored when they are sent again
 
   Scenario: An adapter failure is reported, not swallowed
     Given the fixture for "cardiff-dogs-home" is unparseable

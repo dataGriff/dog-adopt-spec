@@ -130,6 +130,13 @@ Feature: Ingesting a rescue snapshot
       | no Authorization header   |
       | a bearer token that is wrong |
 
+  Scenario: A fixture snapshot is refused outside development
+    Given ALLOW_FIXTURE_SNAPSHOTS is unset
+    When a snapshot with source.mode "fixture" is posted
+    Then the response status is 400
+    And the problem body has errorCode "validation_failed" and errors naming "source.mode"
+    And nothing is stored
+
   Scenario: A snapshot for an unknown rescue is refused
     When a snapshot is posted for an unknown rescue id
     Then the response status is 404
